@@ -8,7 +8,14 @@ jobs:
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: 8.0.x
-      - run: dotnet build ChatGPTPane.csproj -c Release -o out
+      - uses: microsoft/setup-msbuild@v2
+      - name: Use .NET 8
+        shell: pwsh
+        run: |
+          '{"sdk":{"version":"8.0.100","rollForward":"latestFeature"}}' | Set-Content global.json
+      - name: Build
+        shell: pwsh
+        run: msbuild ChatGPTPane.csproj -restore -p:Configuration=Release -p:OutputPath=out\
       - name: Package add-in
         shell: pwsh
         run: |
