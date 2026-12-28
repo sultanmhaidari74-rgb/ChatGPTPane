@@ -1,0 +1,8 @@
+<UserControl x:Class="ChatGPTPane.ChatGPTView"
+    xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+    xmlns:web="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework">
+    <Grid>
+        <web:WebViewBrowser Source="https://chatgpt.com"/>
+    </Grid>
+</UserControl>
