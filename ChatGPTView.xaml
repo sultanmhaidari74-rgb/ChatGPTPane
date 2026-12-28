@@ -3,6 +3,6 @@
     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
     xmlns:web="clr-namespace:ArcGIS.Desktop.Framework.Controls;assembly=ArcGIS.Desktop.Framework">
     <Grid>
-        <web:WebViewBrowser Source="https://chatgpt.com"/>
+        <web:WebViewBrowser Source="{Binding Url, Mode=OneWay}"/>
     </Grid>
 </UserControl>

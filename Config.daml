@@ -1,25 +1,46 @@
 <?xml version="1.0" encoding="utf-8"?>
 <ArcGIS defaultAssembly="ChatGPTPane.dll" defaultNamespace="ChatGPTPane"
         xmlns="http://schemas.esri.com/DADF/Registry">
-  <AddInInfo id="{7d3b1c52-9a4e-4f6b-8c21-5e0a9b7d4f13}" version="1.0" desktopVersion="3.5">
-    <Name>ChatGPT Pane</Name>
-    <Description>Opens ChatGPT in a pane</Description>
+  <AddInInfo id="{7d3b1c52-9a4e-4f6b-8c21-5e0a9b7d4f13}" version="1.1" desktopVersion="3.5">
+    <Name>AI Panes</Name>
+    <Description>ChatGPT, Claude, DeepSeek and Qwen panes</Description>
     <Author>Sultan</Author>
   </AddInInfo>
   <modules>
     <insertModule id="ChatGPTPane_Module" className="Module1" autoLoad="false" caption="ChatGPT">
       <groups>
-        <group id="ChatGPTPane_Group" caption="ChatGPT" appearsOnAddInTab="true">
+        <group id="ChatGPTPane_Group" caption="AI" appearsOnAddInTab="true">
           <button refID="ChatGPTPane_Button" size="large" />
+          <button refID="ClaudePane_Button" size="large" />
+          <button refID="DeepSeekPane_Button" size="large" />
+          <button refID="QwenPane_Button" size="large" />
         </group>
       </groups>
       <controls>
         <button id="ChatGPTPane_Button" caption="ChatGPT" className="ShowButton" loadOnClick="true">
           <tooltip heading="ChatGPT">Open the ChatGPT pane</tooltip>
         </button>
+        <button id="ClaudePane_Button" caption="Claude" className="ShowClaudeButton" loadOnClick="true">
+          <tooltip heading="Claude">Open the Claude pane</tooltip>
+        </button>
+        <button id="DeepSeekPane_Button" caption="DeepSeek" className="ShowDeepSeekButton" loadOnClick="true">
+          <tooltip heading="DeepSeek">Open the DeepSeek pane</tooltip>
+        </button>
+        <button id="QwenPane_Button" caption="Qwen" className="ShowQwenButton" loadOnClick="true">
+          <tooltip heading="Qwen">Open the Qwen pane</tooltip>
+        </button>
       </controls>
       <dockPanes>
         <dockPane id="ChatGPTPane_Dock" caption="ChatGPT" className="ChatGPTViewModel" dock="right">
+          <content className="ChatGPTView" />
+        </dockPane>
+        <dockPane id="ClaudePane_Dock" caption="Claude" className="ClaudeViewModel" dock="right">
+          <content className="ChatGPTView" />
+        </dockPane>
+        <dockPane id="DeepSeekPane_Dock" caption="DeepSeek" className="DeepSeekViewModel" dock="right">
+          <content className="ChatGPTView" />
+        </dockPane>
+        <dockPane id="QwenPane_Dock" caption="Qwen" className="QwenViewModel" dock="right">
           <content className="ChatGPTView" />
         </dockPane>
       </dockPanes>
