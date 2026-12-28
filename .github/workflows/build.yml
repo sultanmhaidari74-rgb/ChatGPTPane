@@ -1,1 +1,23 @@
-
+name: Build add-in
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - run: dotnet build ChatGPTPane.csproj -c Release -o out
+      - name: Package add-in
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory pkg/Install -Force
+          Copy-Item Config.daml pkg/
+          Copy-Item out/ChatGPTPane.dll pkg/Install/
+          Compress-Archive -Path pkg/* -DestinationPath addin.zip
+          Rename-Item addin.zip ChatGPTPane.esriAddinX
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ChatGPTPane
+          path: ChatGPTPane.esriAddinX
